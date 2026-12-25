@@ -1,0 +1,17 @@
+{
+  "appId": "com.blackwater.deadlock",
+  "appName": "DEADLOCK",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"]
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1800,
+      "backgroundColor": "#080d14",
+      "showSpinner": false
+    }
+  }
+}

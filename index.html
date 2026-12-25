@@ -2,8 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <meta name="theme-color" content="#080d14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DEADLOCK" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <title>DEADLOCK — Last Light Protocol</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +70,18 @@
     <div class="modal hidden" id="pause-modal"><div class="modal-box pause-box"><div class="eyebrow"><span class="small-diamond"></span> FIELD COMMS INTERRUPTED</div><h2>TAKE A <em>BREATH.</em></h2><p class="modal-intro">The dead are patient. They can wait.</p><button id="resume" class="deploy-button"><span>BACK TO THE FIGHT</span><b>→</b></button><div class="pause-note">WASD MOVE &nbsp;·&nbsp; MOUSE AIM &nbsp;·&nbsp; LMB FIRE</div></div></div>
     <div class="modal hidden" id="gameover-modal"><div class="modal-box pause-box"><div class="eyebrow danger"><span class="small-diamond"></span> SIGNAL LOST</div><h2>THE NIGHT <em>WINS.</em></h2><p class="modal-intro" id="final-stats">You held the line.</p><button id="restart" class="deploy-button"><span>DEPLOY AGAIN</span><b>↻</b></button></div></div>
     <div class="loading" id="loading"><span class="loader-mark">D</span><span>INITIALIZING FIELD SYSTEMS</span><i></i></div>
+
+    <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
+      <div id="move-stick" class="move-stick"><i id="move-knob"></i></div>
+      <button id="touch-fire" class="touch-action touch-fire" aria-label="Fire">FIRE</button>
+      <button id="touch-ability" class="touch-action touch-ability" aria-label="Ability">Q</button>
+      <button id="touch-reload" class="touch-action touch-reload" aria-label="Reload">R</button>
+      <button id="touch-jump" class="touch-action touch-jump" aria-label="Jump">↑</button>
+    </div>
   </div>
   <script type="module" src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  </script>
 </body>
 </html>

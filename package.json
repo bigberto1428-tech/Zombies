@@ -1,0 +1,24 @@
+{
+  "name": "deadlock-last-light",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deadlock zombie survival game",
+  "scripts": {
+    "start": "node startup.js",
+    "build": "node build-mobile.js",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "ios:add": "npx cap add ios",
+    "ios:sync": "npx cap sync ios",
+    "ios:open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
