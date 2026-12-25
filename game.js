@@ -58,10 +58,49 @@ function makeWeapon(){const g=new THREE.Group();g.position.set(.46,-.48,-.78);ca
 box(g,0,0,0,.16,.16,.72,mats.gun);box(g,0,.11,-.18,.1,.12,.38,mats.gunBlack);box(g,.08,.02,-.55,.035,.035,.28,mats.cyan);box(g,-.11,-.04,-.15,.08,.2,.12,mats.gold);return g;}
 const weaponModel=makeWeapon();
 
-function makeZombie(x,z){const g=new THREE.Group(),skin=new THREE.MeshStandardMaterial({color:0x718279,roughness:.8}),dark=new THREE.MeshStandardMaterial({color:0x34443e,roughness:.8});
-box(g,0,1.05,0,.68,1.1,.48,skin);const head=new THREE.Mesh(new THREE.SphereGeometry(.35,10,8),skin);head.position.set(0,1.82,0);head.castShadow=true;g.add(head);
-for(const side of [-1,1]){box(g,side*.48,.95,0,.22,.22,.95,dark,-side*.18);box(g,side*.22,.25,0,.24,.55,.28,dark);}
-g.position.set(x,0,z);scene.add(g);zombies.push({group:g,hp:55+player.wave*8,speed:rand(1.05,1.55),phase:rand(0,6),attack:.7,hit:0});}
+function makeZombie(x,z){
+  const g=new THREE.Group();
+  const skin=new THREE.MeshStandardMaterial({color:0x718279,roughness:.82,metalness:.02});
+  const sickSkin=new THREE.MeshStandardMaterial({color:0x91a174,roughness:.9});
+  const wound=new THREE.MeshStandardMaterial({color:0x3b1715,roughness:.65});
+  const cloth=new THREE.MeshStandardMaterial({color:rand(0,1)>.5?0x263238:0x4b4438,roughness:.95});
+  const clothDark=new THREE.MeshStandardMaterial({color:0x15191a,roughness:.95});
+  const eye=new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xff4a17,emissiveIntensity:2.8});
+
+  // Torso and torn field clothing.
+  box(g,0,1.12,0,.82,1.18,.48,cloth);
+  box(g,0,1.12,.27,.9,.22,.09,clothDark);
+  box(g,-.26,1.1,.29,.22,.64,.08,wound);
+  box(g,.25,1.26,.31,.16,.38,.1,clothDark);
+
+  // Long, weathered head with a heavy jaw and infected glow.
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.36,12,9),sickSkin);head.scale.set(.82,1.12,.9);head.position.set(0,1.98,rand(-.05,.05));head.castShadow=true;g.add(head);
+  const jaw=new THREE.Mesh(new THREE.BoxGeometry(.42,.17,.32),sickSkin);jaw.position.set(.04,1.72,.12);jaw.rotation.z=.08;jaw.castShadow=true;g.add(jaw);
+  for(const side of [-1,1]){const eyeMesh=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),eye);eyeMesh.position.set(side*.13,2.02,.32);g.add(eyeMesh);}
+  // Split lip, cheek wounds and exposed neck tissue.
+  box(g,.12,1.78,.34,.16,.035,.025,wound,-.15);
+  cylinder(g,-.12,1.54,.18,.035,.055,.42,wound,7);
+
+  // Uneven shoulders and elongated grabbing arms.
+  for(const side of [-1,1]){
+    const shoulder=rand(-.06,.08);
+    cylinder(g,side*.55,1.43+shoulder,0,.22,.18,.38,cloth,8);
+    cylinder(g,side*(.68+rand(0,.08)),.88,side*.05,.13,.1,.78,skin,8).rotation.z=side*(.18+rand(0,.12));
+    cylinder(g,side*(.75+rand(0,.1)),.36,side*.09,.09,.07,.48,sickSkin,8).rotation.z=side*.1;
+    box(g,side*.76,.11,side*.09,.23,.12,.38,wound,side*.2);
+  }
+
+  // Ragged trousers, boots and staggered legs.
+  for(const side of [-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.17,.21,.78,8),clothDark);leg.position.set(side*.24,.57,0);leg.rotation.z=side*rand(.03,.11);leg.castShadow=true;g.add(leg);box(g,side*.24,.09,.11,.32,.18,.58,clothDark,side*.08);}
+
+  // Military-style helmet or headwrap, straps and torn plates.
+  if(rand(0,1)>.45){const helmet=new THREE.Mesh(new THREE.SphereGeometry(.39,12,8,0,Math.PI*2,0,Math.PI*.55),clothDark);helmet.position.set(0,2.05,0);helmet.castShadow=true;g.add(helmet);box(g,.06,2.12,.38,.48,.09,.08,clothDark,.05);}
+  box(g,-.42,1.02,.31,.12,.72,.08,clothDark,.12);
+  box(g,.42,1.04,.31,.12,.68,.08,clothDark,-.12);
+
+  g.position.set(x,0,z);g.rotation.y=rand(-Math.PI,Math.PI);scene.add(g);
+  zombies.push({group:g,hp:55+player.wave*8,speed:rand(.95,1.48),phase:rand(0,6),attack:.7,hit:0});
+}
 function spawnWave(){player.wave++;spawnQueue=5+player.wave*3;spawnTimer=.2;waitingWave=false;toast(`WAVE ${String(player.wave).padStart(2,'0')} INBOUND`);updateHud();}
 
 function updateHud(){if(!started)return; $('health-text').textContent=`${Math.max(0,Math.ceil(player.health))} / ${Math.ceil(heroStats[selectedHero].health)}`;$('health-fill').style.width=`${Math.max(0,player.health/heroStats[selectedHero].health*100)}%`; $('armor-text').textContent=Math.max(0,Math.ceil(player.armor));$('credits').textContent=player.credits;$('shop-credits').textContent=player.credits;$('ammo-mag').textContent=player.ammo;$('ammo-reserve').textContent=player.reserve;$('wave-label').textContent=`WAVE ${String(player.wave).padStart(2,'0')}`;$('wave-number').textContent=String(player.wave).padStart(2,'0');$('enemy-count').textContent=String(zombies.length).padStart(2,'0');$('wave-progress').style.width=`${Math.min(100,(player.kills%12)*8.33)}%`;}
