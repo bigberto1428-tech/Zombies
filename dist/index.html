@@ -3,85 +3,100 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-  <meta name="theme-color" content="#080d14" />
+  <meta name="theme-color" content="#111611" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="DEADLOCK" />
+  <meta name="apple-mobile-web-app-title" content="Ashfall Chronicles" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <title>DEADLOCK — Last Light Protocol</title>
+  <title>Ashfall Chronicles — The Demonbound War</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IM+Fell+English:ital@0;1&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="game-root">
     <canvas id="game-canvas"></canvas>
     <div class="vignette"></div>
-    <div class="scanlines"></div>
+    <div class="pixel-grain"></div>
 
     <header class="topline">
-      <div class="brand"><span class="brand-mark">D</span><span>DEADLOCK<span class="brand-dot">.</span></span><small>LAST LIGHT PROTOCOL</small></div>
-      <div class="top-status"><span class="live-dot"></span> BLACKWATER FACILITY <i></i> 02:17 AM</div>
-      <div class="top-right"><span class="ping"><b></b><b></b><b></b><b></b></span> <span>FIELD LINK <strong>STABLE</strong></span></div>
+      <div class="brand"><span class="brand-mark">A</span><span>ASHFALL <b>CHRONICLES</b></span></div>
+      <div class="region"><span>THE SHATTERED REALMS</span><i></i><strong>GREYHAVEN VALLEY</strong></div>
+      <div class="top-currency"><small>GOLD</small><b id="gold-top">245</b></div>
     </header>
 
-    <section id="hud" class="hud hidden" aria-live="polite">
-      <div class="mission-card"><div class="eyebrow"><span class="small-diamond"></span> CURRENT OBJECTIVE</div><strong id="objective">SURVIVE THE NIGHT</strong><div class="wave-line"><span id="wave-label">WAVE 01</span><span class="wave-track"><i id="wave-progress"></i></span><span id="enemy-count">00</span></div></div>
-      <div class="top-center"><div class="wave-number" id="wave-number">01</div><div class="wave-caption">INCOMING SIGNAL</div><div class="wave-sub" id="wave-sub">THEY HEARD YOU</div></div>
-      <div class="money-card"><div class="money-icon">✦</div><div><small>SCRAP CREDITS</small><strong id="credits">500</strong></div><span class="credit-plus">+</span></div>
-
-      <div class="left-stack">
-        <div class="portrait"><div class="portrait-glow"></div><span id="hero-initial">S</span><i class="portrait-cross">＋</i></div>
-        <div class="player-info"><div class="player-name" id="hero-name">SOLDIER: 76</div><div class="health-label"><span>VITALS</span><span id="health-text">100 / 100</span></div><div class="health-track"><i id="health-fill"></i></div><div class="armor-row"><span>ARMOR</span><span class="armor-pips"><i></i><i></i><i></i><i></i></span><b id="armor-text">50</b></div></div>
+    <section id="hud" class="hud hidden">
+      <div class="player-panel">
+        <div class="portrait"><span id="portrait-rune">W</span><i></i></div>
+        <div class="player-bars"><strong id="hero-name">Warden</strong><small id="hero-level">LEVEL 1 · HUMAN</small><div class="bar health"><i id="health-fill"></i><span id="health-text">100 / 100</span></div><div class="bar mana"><i id="mana-fill"></i><span id="mana-text">60 / 60</span></div></div>
       </div>
 
-      <div class="ability-row">
-        <div class="ability ability-active" id="ability-q"><span class="keycap">Q</span><div class="ability-icon">✳</div><div class="ability-meta"><b id="ability-name">BIOTIC FIELD</b><small>HEALING ZONE</small></div><span class="ability-ring"></span></div>
-        <div class="ability" id="ability-e"><span class="keycap">E</span><div class="ability-icon grenade-icon">◈</div><div class="ability-meta"><b>FRAG GRENADE</b><small>EXPLOSIVE</small></div><span class="ability-cooldown" id="grenade-cooldown"></span></div>
-        <div class="ability dash-ability" id="ability-shift"><span class="keycap wide">SHIFT</span><div class="ability-icon">»</div><div class="ability-meta"><b id="mobility-name">SPRINT</b><small>MOBILITY</small></div></div>
+      <div class="quest-panel"><small>ACTIVE QUEST</small><strong id="quest-title">Ashes of Greyhaven</strong><div id="quest-progress">Slay Voidborn: 0 / 5</div></div>
+
+      <div class="boss-panel hidden" id="boss-panel"><small>BOSS · FARMABLE</small><strong id="boss-name">MORVAX THE HOLLOW</strong><div class="boss-track"><i id="boss-health"></i></div></div>
+
+      <div class="minimap"><canvas id="mini-canvas" width="150" height="150"></canvas><span>N</span><strong>GREYHAVEN</strong></div>
+
+      <div class="combat-hud">
+        <div class="action-slot"><kbd>1</kbd><span id="skill-icon">⚔</span><b id="skill-name">Slash</b><i id="skill-cooldown"></i></div>
+        <div class="action-slot"><kbd>2</kbd><span>✦</span><b id="special-name">Nova</b><i id="special-cooldown"></i></div>
+        <div class="action-slot"><kbd>Q</kbd><span>♥</span><b>Heal</b></div>
       </div>
 
-      <div class="weapon-panel"><div class="weapon-kicker"><span class="weapon-dot"></span> PRIMARY WEAPON</div><div class="weapon-title" id="weapon-name">PULSE RIFLE</div><div class="weapon-type" id="weapon-type">FULL-AUTO · ENERGY</div><div class="ammo"><strong id="ammo-mag">30</strong><span>/</span><span id="ammo-reserve">180</span><div class="reload-state" id="reload-state">RELOADING</div></div><div class="weapon-slots"><span class="selected">1</span><span id="slot-2">2</span><span id="slot-3">3</span></div></div>
-
-      <div id="crosshair" class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
-      <div id="hitmarker" class="hitmarker">×</div>
-      <div class="interaction hidden" id="interaction"><span class="keycap">F</span><span>ACCESS ARMORY</span><b>UPGRADE YOUR LOADOUT</b></div>
+      <div id="crosshair" class="crosshair"><i></i><i></i><b></b></div>
+      <div id="damage-number" class="damage-number"></div>
       <div class="toast" id="toast"></div>
-      <div class="bottom-hint"><span>W A S D</span> MOVE <i></i><span>SPACE</span> JUMP <i></i><span>R</span> RELOAD <i></i><span>ESC</span> PAUSE</div>
+      <div class="interaction hidden" id="interaction"><kbd>E</kbd><div><small id="interact-kicker">NEARBY</small><strong id="interact-name">THE CROOKED TANKARD</strong></div></div>
     </section>
 
     <div class="overlay" id="start-screen">
-      <div class="title-copy"><div class="eyebrow hero-eyebrow"><span class="small-diamond"></span> OVERWATCH × UNDEAD SURVIVAL <span class="eyebrow-line"></span></div><h1>THE DEAD<br><em>DON'T</em> WAIT.</h1><p>Blackwater was supposed to be a quiet assignment.<br>Hold the line. Build your arsenal. Make it to sunrise.</p><div class="location"><span class="location-icon">⌖</span><div><small>DEPLOYMENT ZONE</small><strong>BLACKWATER RESEARCH FACILITY</strong></div></div></div>
-      <div class="select-panel"><div class="panel-heading"><div><small>CHOOSE YOUR OPERATIVE</small><h2>YOUR LAST <em>ADVANTAGE</em></h2></div><span class="roster-count">01 <i>/</i> 03</span></div>
-        <div class="hero-list" id="hero-list">
-          <button class="hero-card selected" data-hero="soldier"><span class="hero-number">01</span><span class="hero-symbol soldier-symbol">✚</span><span class="hero-copy"><b>SOLDIER: 76</b><small>COMBAT MEDIC · BIOTIC FIELD</small></span><span class="hero-arrow">↗</span></button>
-          <button class="hero-card" data-hero="tracer"><span class="hero-number">02</span><span class="hero-symbol tracer-symbol">»</span><span class="hero-copy"><b>TRACER</b><small>TIME RUNNER · BLINK</small></span><span class="hero-arrow">↗</span></button>
-          <button class="hero-card" data-hero="reinhardt"><span class="hero-number">03</span><span class="hero-symbol rein-symbol">⬟</span><span class="hero-copy"><b>REINHARDT</b><small>CRUSADER · BARRIER FIELD</small></span><span class="hero-arrow">↗</span></button>
-        </div>
-        <button id="deploy" class="deploy-button"><span>DEPLOY OPERATIVE</span><b>→</b></button>
-        <div class="panel-foot"><span>SOLO SURVIVAL</span><span>·</span><span>ENDLESS WAVES</span><span>·</span><span>NO BACKUP COMING</span></div>
+      <div class="title-copy">
+        <div class="eyebrow"><span></span> A WORLD AFIRE <span></span></div>
+        <h1>ASHFALL<br><em>CHRONICLES</em></h1>
+        <p>The Demonbound have broken the old peace. Heroes of every bloodline must rise, uncover ancient craft, and stand together against the Hollow Crown.</p>
+        <div class="chapter"><small>CHAPTER I</small><strong>The Ashes of Greyhaven</strong></div>
       </div>
-      <div class="start-bottom"><span>BLACKWATER // INCIDENT 07-19</span><span class="start-controls"><span>MOUSE</span> AIM <i>·</i> <span>CLICK</span> FIRE <i>·</i> <span>Q</span> ABILITY</span><span>BUILD 1.07.26</span></div>
+
+      <div class="select-panel">
+        <div class="panel-heading"><div><small>FORGE YOUR LEGEND</small><h2>Choose your hero</h2></div><span id="selection-count">01 / 06</span></div>
+
+        <div class="creation-tabs"><button class="active" data-tab="race">RACE</button><button data-tab="class">CLASS</button></div>
+        <div class="choice-grid" id="choice-grid"></div>
+
+        <div class="chosen-summary"><div><small>SELECTED HERO</small><strong id="chosen-name">Human Warden</strong></div><div class="stat-row" id="stat-row"></div></div>
+        <button id="begin" class="begin-button"><span>ENTER GREYHAVEN</span><b>→</b></button>
+      </div>
     </div>
 
-    <div class="modal hidden" id="armory-modal"><div class="modal-box"><button class="modal-close" id="armory-close">×</button><div class="eyebrow"><span class="small-diamond"></span> FIELD REQUISITION TERMINAL</div><h2>FORTIFY YOUR <em>POSITION</em></h2><p class="modal-intro">Spend scrap credits to make the next wave regret showing up.</p><div class="upgrade-grid" id="upgrade-grid"></div><div class="modal-footer"><span>AVAILABLE SCRAP</span><b>✦ <span id="shop-credits">500</span></b><small>PRESS <kbd>F</kbd> OR <kbd>ESC</kbd> TO CLOSE</small></div></div></div>
-    <div class="modal hidden" id="pause-modal"><div class="modal-box pause-box"><div class="eyebrow"><span class="small-diamond"></span> FIELD COMMS INTERRUPTED</div><h2>TAKE A <em>BREATH.</em></h2><p class="modal-intro">The dead are patient. They can wait.</p><button id="resume" class="deploy-button"><span>BACK TO THE FIGHT</span><b>→</b></button><div class="pause-note">WASD MOVE &nbsp;·&nbsp; MOUSE AIM &nbsp;·&nbsp; LMB FIRE</div></div></div>
-    <div class="modal hidden" id="gameover-modal"><div class="modal-box pause-box"><div class="eyebrow danger"><span class="small-diamond"></span> SIGNAL LOST</div><h2>THE NIGHT <em>WINS.</em></h2><p class="modal-intro" id="final-stats">You held the line.</p><button id="restart" class="deploy-button"><span>DEPLOY AGAIN</span><b>↻</b></button></div></div>
-    <div class="loading" id="loading"><span class="loader-mark">D</span><span>INITIALIZING FIELD SYSTEMS</span><i></i></div>
+    <div class="modal hidden" id="tavern-modal">
+      <div class="modal-box">
+        <button class="modal-close" id="tavern-close">×</button>
+        <div class="eyebrow"><span></span> THE CROOKED TANKARD <span></span></div><h2>Tavern <em>Market</em></h2>
+        <div class="tabs"><button class="active" data-shop="buy">BUY</button><button data-shop="sell">SELL GEAR</button><button data-shop="craft">CRAFT</button></div>
+        <div class="shop-grid" id="shop-grid"></div>
+        <div class="modal-footer"><span>YOUR COIN</span><b>◈ <span id="gold-shop">245</span></b></div>
+      </div>
+    </div>
 
-    <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
+    <div class="modal hidden" id="inventory-modal">
+      <div class="modal-box inventory-box"><button class="modal-close" id="inventory-close">×</button><div class="eyebrow"><span></span> ADVENTURER'S PACK <span></span></div><h2>Inventory & <em>Quests</em></h2><div class="inventory-layout"><div><h3>GEAR</h3><div id="inventory-grid" class="inventory-grid"></div></div><div><h3>JOURNAL</h3><div class="journal"><strong id="journal-title">Ashes of Greyhaven</strong><p id="journal-copy">The Hollow emerge from the northern ruins. Defeat 5 Voidborn to aid the village guard.</p></div><h3>RARITY</h3><div class="rarity-list"><span class="common">COMMON</span><span class="uncommon">UNCOMMON</span><span class="rare">RARE</span><span class="super">SUPER RARE</span><span class="legendary">LEGENDARY</span><span class="mythical">MYTHICAL</span></div></div></div></div>
+    </div>
+
+    <div class="modal hidden" id="gameover-modal"><div class="modal-box pause-box"><div class="eyebrow danger"><span></span> THE FLAME FADES <span></span></div><h2>You have <em>fallen.</em></h2><p id="final-stats">The realm still remembers your courage.</p><button id="restart" class="begin-button"><span>RISE AGAIN</span><b>↻</b></button></div></div>
+
+    <div id="touch-controls" class="touch-controls">
       <div id="move-stick" class="move-stick"><i id="move-knob"></i></div>
-      <button id="touch-fire" class="touch-action touch-fire" aria-label="Fire">FIRE</button>
-      <button id="touch-ability" class="touch-action touch-ability" aria-label="Ability">Q</button>
-      <button id="touch-reload" class="touch-action touch-reload" aria-label="Reload">R</button>
-      <button id="touch-jump" class="touch-action touch-jump" aria-label="Jump">↑</button>
+      <button id="touch-attack" class="touch-action touch-attack">⚔</button>
+      <button id="touch-special" class="touch-action touch-special">✦</button>
+      <button id="touch-heal" class="touch-action touch-heal">♥</button>
+      <button id="touch-jump" class="touch-action touch-jump">↑</button>
     </div>
+
+    <div class="loading" id="loading"><span>A</span><b>THE REALMS AWAKEN</b><i></i></div>
   </div>
   <script type="module" src="game.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-  </script>
+  <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 </body>
 </html>
