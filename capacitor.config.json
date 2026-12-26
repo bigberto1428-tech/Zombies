@@ -1,6 +1,6 @@
 {
   "appId": "com.blackwater.deadlock",
-  "appName": "DEADLOCK",
+  "appName": "Ashfall Chronicles",
   "webDir": "dist",
   "bundledWebRuntime": false,
   "server": {
